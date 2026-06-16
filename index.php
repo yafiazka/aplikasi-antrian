@@ -69,6 +69,9 @@ if (isset($_GET['pages'])) {
         case "monitor":
             include 'pages/monitor/index.php';
             break;
+        case "monitor-surat":
+            include 'pages/monitor-surat/index.php';
+            break;
         case "rekapitulasi":
             include 'pages/rekapitulasi/index.php';
             break;

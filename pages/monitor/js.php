@@ -2,6 +2,7 @@
 <script src="assets/vendor/js/responsivevoice.js" type="text/javascript"></script>
 
 <script>
+    var suratCode = '<?= $surat_code ?>';
     $(document).ready(function() {
         // buat variabel untuk menampilkan audio bell antrian
         var bell = document.getElementById('tingtung');
@@ -59,10 +60,14 @@
                     if (result.success == true) {
                         if (result.data.length > 0) {
                             result.data.forEach(function(element, index) {
+                                if (suratCode !== '' && element.antrian.toUpperCase().indexOf(suratCode.toUpperCase()) === 0) {
+                                    return;
+                                }
                                 if (checkQueuePanggil(element.id, queuePanggil)) {
                                     return;
                                 }
                                 queuePanggil.push(element);
+                                delete_panggilan(element.id);
                                 if (!isPlay) {
                                     panggilAntrian();
                                 }
@@ -98,6 +103,23 @@
             get_panggilan();
         }, 1000);
 
+        function playTTS(text, callback) {
+            var url = "https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=" + encodeURIComponent(text);
+            var audio = new Audio(url);
+            audio.play().catch(function(error) {
+                console.log("Audio play failed, falling back to responsiveVoice:", error);
+                responsiveVoice.speak(text, "Indonesian Female", {
+                    rate: 0.9,
+                    pitch: 1,
+                    volume: 1,
+                    onend: callback
+                });
+            });
+            audio.onended = function() {
+                if (callback) callback();
+            };
+        }
+
         function panggilAntrian() {
             if (queuePanggil.length > 0) {
                 queuePanggil.forEach((value, index) => {
@@ -117,17 +139,11 @@
                         setTimeout(function() {
                             let no_antrian = value.antrian
                             let format_no_antrian = no_antrian[0] + ", " + no_antrian.slice(1)
-                            responsiveVoice.speak("Nomor Antrian, " + format_no_antrian + ", menuju, " + value.loket, "Indonesian Female", {
-                                rate: 0.9,
-                                pitch: 1,
-                                volume: 1,
-                                onend: () => {
-                                    queuePanggil.splice(index, 1);
-                                    isPlay = false;
-                                    delete_panggilan(value.id);
-                                    if (queuePanggil.length > 0) {
-                                        panggilAntrian();
-                                    }
+                            playTTS("Nomor Antrian, " + format_no_antrian + ", menuju, " + value.loket, () => {
+                                queuePanggil.splice(index, 1);
+                                isPlay = false;
+                                if (queuePanggil.length > 0) {
+                                    panggilAntrian();
                                 }
                             });
                         }, durasi_bell);

@@ -23,6 +23,13 @@ function hariIndo($hariInggris)
     }
 }
 $list_type_antrian = (!empty($data['list_type_antrian'])) ? json_decode($data['list_type_antrian'], true) : [];
+$surat_code = '';
+foreach ($list_type_antrian as $lta) {
+    if (stripos($lta['type_antrian'], 'SURAT') !== false) {
+        $surat_code = $lta['code_antrian'];
+        break;
+    }
+}
 ?>
 <main class="flex-shrink-0">
     <div class="d-flex justify-content-between align-items-center px-3" style="height: 10vh; background-color:<?= $data['warna_secondary'] ? $data['warna_secondary'] : '#6B5935' ?>;">
@@ -72,6 +79,9 @@ $list_type_antrian = (!empty($data['list_type_antrian'])) ? json_decode($data['l
         <?php if (count($list_type_antrian) > 0) : ?>
             <?php foreach ($list_type_antrian as $key_lta => $val_lta) : ?>
                 <?php
+                if ($surat_code !== '' && strtolower($val_lta['code_antrian']) === strtolower($surat_code)) {
+                    continue;
+                }
                 if ($key_bg != count($bg_color)) {
                     $bg = $bg_color[$key_bg];
                 } else {

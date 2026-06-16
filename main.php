@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <div class="row gx-3 text-center">
+        <div class="row gx-3 text-center justify-content-center">
             <!-- link halaman monitor antrian -->
             <div class="col-sm-6 mb-3">
                 <div class="card border border-success shadow-sm">
@@ -73,6 +73,24 @@
                     </div>
                 </div>
             </div>
+            <!-- link halaman monitor antrian surat -->
+            <div class="col-sm-6 mb-3">
+                <div class="card border border-success shadow-sm">
+                    <div class="card-body p-3">
+                        <div class="feature-icon-3 bg-success bg-gradient mb-3">
+                            <i class="bi-envelope-open"></i>
+                        </div>
+                        <h4 class="fw-bold">MONITOR SURAT</h4>
+                        <p class="mb-3">Halaman Monitor Antrian khusus menampilkan pemanggilan ANTRIAN SURAT.</p>
+                        <a href="index.php?pages=monitor-surat" class="btn btn-success px-4 py-2">
+                            TAMPILKAN <i class="bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row gx-3 text-center justify-content-center">
             <!-- link halaman setting antrian -->
             <div class="col-sm-6 mb-3">
                 <div class="card border border-success shadow-sm">
