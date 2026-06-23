@@ -83,6 +83,12 @@ class query extends database
         return $query;
     }
 
+    public function getAntrianSelanjutnyaByCode($code_antrian, $limit = 3)
+    {
+        $query = mysqli_query($this->mysqli, "SELECT id, no_antrian, code_antrian, status FROM queue_antrian_admisi WHERE tanggal='$this->tanggal' AND status='0' AND code_antrian='$code_antrian' ORDER BY no_antrian ASC LIMIT $limit") or die('Ada kesalahan pada query tampil data : ' . mysqli_error($this->mysqli));
+        return $query;
+    }
+
     public function getSisaAntrian()
     {
         $query = mysqli_query($this->mysqli, "SELECT code_antrian, count(id) as jumlah FROM queue_antrian_admisi WHERE tanggal='$this->tanggal' AND status='0' GROUP BY code_antrian") or die('Ada kesalahan pada query tampil data : ' . mysqli_error($this->mysqli));

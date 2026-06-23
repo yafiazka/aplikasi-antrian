@@ -103,12 +103,44 @@
             });
         }
 
+        const get_next_queues = () => {
+            $.ajax({
+                url: 'pages/monitor/action.php',
+                method: 'POST',
+                data: {
+                    type: 'get_antrian_selanjutnya_by_code',
+                    code_antrian: suratCode
+                },
+                dataType: 'json',
+                success: function(result) {
+                    if (result.success && result.data.length > 0) {
+                        let html = '';
+                        result.data.forEach(function(item) {
+                            html += `
+                                <div class="px-4 py-3 rounded border  fw-bold d-flex align-items-center justify-content-center" style="font-size: 4.2rem; height: 100%; min-width: 120px;">
+                                    ${item.code_antrian}${item.no_antrian}
+                                </div>
+                            `;
+                        });
+                        $('#next-queues-container').html(html);
+                    } else {
+                        $('#next-queues-container').html('<h2 class="text-white-50 fw-bold m-0">Tidak ada antrian</h2>');
+                    }
+                },
+                error: function() {
+                    $('#next-queues-container').html('<h1 class="text-white-50 fw-bold m-0">-</h1>');
+                }
+            });
+        };
+
         get_antrian();
         get_panggilan();
+        get_next_queues();
         // auto reload data antrian setiap 1 detik untuk menampilkan data secara realtime
         setInterval(function() {
             get_antrian();
             get_panggilan();
+            get_next_queues();
         }, 1000);
 
         function playTTS(text, callback) {

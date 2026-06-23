@@ -83,11 +83,23 @@ foreach ($list_type_antrian as $lta) {
                 </div>
             </div>
         </div>
-        <div class="d-flex justify-content-center px-1" style="height: 35vh; margin-top: 12px;">
-            <div class="card text-center text-white mx-1" style="width: 50%; height: 35vh; background-color: #16537e;">
-                <h2 class="card-header fw-bold"><?= $surat_queue['type_antrian']; ?></h2>
+        <div class="d-flex justify-content-center px-1 gap-2" style="height: 35vh; margin-top: 12px;">
+            <!-- Antrian Sekarang -->
+            <div class="card text-center text-white" style="width: 100%; height: 35vh; background-color: #16537e; border: none; border-radius: 8px;">
+                <h2 class="card-header fw-bold border-bottom border-light border-opacity-10 py-3" style="font-size: 1.8rem; letter-spacing: 1px; background-color: rgba(0, 0, 0, .0) !important;">
+                    <?= $surat_queue['type_antrian']; ?>
+                </h2>
                 <div class="card-body d-flex justify-content-center align-items-center">
-                    <h1 id="code-antrian-<?= strtolower($surat_queue['code_antrian']) ?>" class="text-center fw-bold" style="font-size: 90px;">-</h1>
+                    <h1 id="code-antrian-<?= strtolower($surat_queue['code_antrian']) ?>" class="text-center fw-bold m-0" style="font-size: 90px;">-</h1>
+                </div>
+            </div>
+            <!-- 3 Antrian Berikutnya -->
+            <div class="card text-center text-white" style="width: 100%; height: 35vh; background-color: #0d3b66; border: none; border-radius: 8px;">
+                <h2 class="card-header fw-bold border-bottom border-light border-opacity-10 py-3" style="font-size: 1.8rem; letter-spacing: 1px; background-color: rgba(0, 0, 0, .0) !important;">
+                    ANTRIAN BERIKUTNYA
+                </h2>
+                <div class="card-body d-flex flex-row justify-content-around align-items-center px-3" id="next-queues-container">
+                    <h1 class="text-white-50 fw-bold m-0">-</h1>
                 </div>
             </div>
         </div>

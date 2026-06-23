@@ -39,6 +39,25 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             ]);
         }
 
+        if ($_POST['type'] == 'get_antrian_selanjutnya_by_code') {
+            $code_antrian = $_POST['code_antrian'];
+            $query = $action->getAntrianSelanjutnyaByCode($code_antrian, 3);
+            $dataAntrian = array();
+            while ($row = mysqli_fetch_assoc($query)) {
+                $dataAntrian[] = array(
+                    'id' => $row['id'],
+                    'no_antrian' => sprintf("%03s", (int)$row['no_antrian']),
+                    'code_antrian' => $row['code_antrian']
+                );
+            }
+            echo json_encode([
+                'success' => true,
+                'message' => 'Success',
+                'data' => $dataAntrian
+            ]);
+            exit;
+        }
+
         if ($_POST['type'] == 'delete_panggilan') {
             $id = $_POST['id'];
             $query = $action->deletePanggilan($id);
