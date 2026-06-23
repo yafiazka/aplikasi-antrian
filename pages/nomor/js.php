@@ -74,7 +74,7 @@
                 },
                 complete: function(data) {
                     tombolAmbil.removeClass("disabled");
-                    tombolAmbil.html(`<i class="bi-person-plus fs-4 me-2"></i> AMBIL`);
+                    tombolAmbil.html(`<i class="bi-person-plus-fill fs-4"></i> AMBIL NOMOR`);
 
                     startInterval();
                 }

@@ -22,9 +22,10 @@ if (isset($_SERVER['REQUEST_METHOD']) && ($_SERVER['REQUEST_METHOD'] == 'POST' |
 
             // Ambil hasil query dan masukkan ke dalam array
             while ($row = mysqli_fetch_assoc($query)) {
+                $no_antrian = (int)$row['no_antrian'];
                 $dataAntrian[] = array(
                     'code_antrian' => $row['code_antrian'],
-                    'no_antrian' => sprintf("%03s", (int)$row['no_antrian'])
+                    'no_antrian' => ($no_antrian < 1000) ? sprintf("%03d", $no_antrian) : (string)$no_antrian
                 );
             }
 
@@ -47,9 +48,10 @@ if (isset($_SERVER['REQUEST_METHOD']) && ($_SERVER['REQUEST_METHOD'] == 'POST' |
 
             // Jika ada data, tampilkan no_antrian
             if ($result['no_antrian'] !== null) {
-                $no_antrian = sprintf("%03s", (int)$result['no_antrian'] + 1);
+                $next_no = (int)$result['no_antrian'] + 1;
+                $no_antrian = ($next_no < 1000) ? sprintf("%03d", $next_no) : (string)$next_no;
             } else {
-                $no_antrian = sprintf("%03s", 1);
+                $no_antrian = "001";
             }
 
             $insert = $action->createAntrian($no_antrian, $code_antrian);

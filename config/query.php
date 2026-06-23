@@ -33,13 +33,13 @@ class query extends database
 
     public function getAntrian()
     {
-        $query = mysqli_query($this->mysqli, "SELECT code_antrian, max(no_antrian) as no_antrian FROM queue_antrian_admisi WHERE tanggal='$this->tanggal' GROUP BY code_antrian") or die('Ada kesalahan pada query tampil data : ' . mysqli_error($this->mysqli));
+        $query = mysqli_query($this->mysqli, "SELECT code_antrian, MAX(CAST(no_antrian AS UNSIGNED)) as no_antrian FROM queue_antrian_admisi WHERE tanggal='$this->tanggal' GROUP BY code_antrian") or die('Ada kesalahan pada query tampil data : ' . mysqli_error($this->mysqli));
         return $query;
     }
 
     public function getLastAntrianByType($code_antrian)
     {
-        $query = mysqli_query($this->mysqli, "SELECT MAX(no_antrian) as no_antrian FROM queue_antrian_admisi WHERE tanggal='$this->tanggal' AND code_antrian='$code_antrian'") or die('Ada kesalahan pada query tampil data : ' . mysqli_error($this->mysqli));
+        $query = mysqli_query($this->mysqli, "SELECT MAX(CAST(no_antrian AS UNSIGNED)) as no_antrian FROM queue_antrian_admisi WHERE tanggal='$this->tanggal' AND code_antrian='$code_antrian'") or die('Ada kesalahan pada query tampil data : ' . mysqli_error($this->mysqli));
         return $query;
     }
 
