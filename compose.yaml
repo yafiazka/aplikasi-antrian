@@ -1,0 +1,41 @@
+version: "3.9"
+
+# ============================================================
+# APLIKASI ANTRIAN - Docker Compose
+# PHP 7.4 | MySQL (External global-mysql)
+# ============================================================
+
+services:
+
+  # ── PHP 7.4 + Apache ─────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: antrian-app
+    restart: unless-stopped
+    ports:
+      - "8091:80"           # Akses: http://localhost:8091
+    volumes:
+      - ".:/var/www/html"
+      - vendor_data:/var/www/html/vendor
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    environment:
+      DB_HOST: global-mysql
+      DB_PORT: 3306
+      DB_DATABASE: aplikasi_antrian_v3
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    networks:
+      - global-db-net
+
+# ── Volumes ───────────────────────────────────────────────────
+volumes:
+  vendor_data:
+    driver: local
+
+# ── Networks ──────────────────────────────────────────────────
+networks:
+  global-db-net:
+    external: true
