@@ -69,15 +69,15 @@ foreach ($list_type_antrian as $lta) {
             </div>
         </div>
         <div class="d-flex justify-content-between mx-1 mt-1" style="height: 45vh;">
-            <div class="col-md-5 p-1" style="height: 45vh;">
+            <div class="col-md-6 p-1" style="height: 45vh;">
                 <iframe class="rounded embed-responsive-item" style="width: 100%; height: 45vh;" allow="autoplay" src="https://www.youtube.com/embed/<?= $data['youtube_id'] ? $data['youtube_id'] : ''; ?>?rel=0&modestbranding=1&autohide=1&mute=0&showinfo=0&controls=1&loop=1&autoplay=1&playlist=<?= $data['youtube_id'] ? $data['youtube_id'] : ''; ?>">
                 </iframe>
             </div>
-            <div class="col-md-7 p-1" style="color:<?= $data['warna_text'] ? $data['warna_text'] : '#fff' ?>; height: 45vh;">
+            <div class="col-md-6 p-1" style="color:<?= $data['warna_text'] ? $data['warna_text'] : '#fff' ?>; height: 45vh;">
                 <div class="card text-center text-white" style="height: 45vh; background-color: #0A7525;">
                     <h2 class="card-header fw-bold">NOMOR ANTRIAN SURAT SEKARANG</h2>
                     <div class="card-body text-center d-flex justify-content-center align-items-center">
-                        <h1 id="antrian-sekarang" class="text-center fw-bold py-0" style="font-size: 120px;">-</h1>
+                        <h1 id="antrian-sekarang" class="text-center fw-bold py-0" style="font-size: 150px;">-</h1>
                     </div>
                     <h1 class="card-footer namaLoketMonitor fw-bold" style="font-size: 50px;">-</h1>
                 </div>
@@ -90,7 +90,7 @@ foreach ($list_type_antrian as $lta) {
                     <?= $surat_queue['type_antrian']; ?>
                 </h2>
                 <div class="card-body d-flex justify-content-center align-items-center">
-                    <h1 id="code-antrian-<?= strtolower($surat_queue['code_antrian']) ?>" class="text-center fw-bold m-0" style="font-size: 90px;">-</h1>
+                    <h1 id="code-antrian-<?= strtolower($surat_queue['code_antrian']) ?>" class="text-center fw-bold m-0" style="font-size: 150px;">-</h1>
                 </div>
             </div>
             <!-- 3 Antrian Berikutnya -->
